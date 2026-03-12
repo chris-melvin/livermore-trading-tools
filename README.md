@@ -22,6 +22,14 @@ Tracks overall market conditions:
 - 🎯 Key support/resistance levels
 - 🧠 Livermore-style market interpretation
 
+### 3. `livermore_backtester.py` — Strategy Backtester
+Test trading strategies on historical data:
+- 📊 Simulates trades based on breakout/pullback signals
+- 💰 Volatility-adjusted position sizing (ATR-based)
+- 🛑 Trailing stops and fixed stop losses
+- 📈 Performance analytics (Sharpe, drawdown, win rate)
+- 📉 Equity curve visualization
+
 ## 🚀 Installation
 
 ```bash
@@ -65,6 +73,22 @@ python livermore_dashboard.py --quick
 python livermore_dashboard.py --output market_report.txt
 ```
 
+### Backtester
+
+```bash
+# Backtest default tickers over last 2 years
+python livermore_backtester.py
+
+# Custom tickers and date range
+python livermore_backtester.py --tickers AAPL MSFT NVDA --start 2020-01-01 --end 2023-12-31
+
+# Adjust risk per trade (2% instead of default 1%)
+python livermore_backtester.py --risk 0.02
+
+# Generate equity curve plot
+python livermore_backtester.py --plot --output backtest_results.txt
+```
+
 ## 🧠 Livermore's Principles Implemented
 
 | Principle | Implementation |
@@ -72,9 +96,11 @@ python livermore_dashboard.py --output market_report.txt
 | "Trade with the trend" | Only show stocks above 20/50 MA; market trend check |
 | "Volume never lies" | Volume ratio > 1.5x required for breakouts |
 | "Buy breakouts from bases" | Consolidation detection (4+ weeks tight range) |
-| "Cut losses quickly" | ATR% shown for position sizing |
-| "Let winners run" | Pullback-to-MA detection for adding to winners |
+| "Cut losses quickly" | ATR% shown for position sizing; hard stops in backtester |
+| "Let winners run" | Pullback-to-MA detection; trailing stops in backtester |
 | "Don't fight the tape" | Market dashboard shows when to be in/out |
+| "Position sizing matters" | Risk-based sizing in backtester (1% default) |
+| "Never average losses" | No adding to losing positions |
 
 ## 📈 Sample Output
 
@@ -109,6 +135,33 @@ MSFT     $425.10  PULLBACK_TO_MA      MEDIUM   0.8x      55.4  1.89%  Pullback t
 
 Market Stance: 🟢 FAVORABLE FOR LONGS
 Action: Trade breakouts from consolidation. Focus on leading stocks making new highs.
+```
+
+### Backtester Output
+```
+📊 LIVERMORE STRATEGY BACKTEST REPORT
+================================================================================
+
+Backtest Period: 2022-03-12 to 2024-03-12
+
+💰 PERFORMANCE SUMMARY
+--------------------------------------------------------------------------------
+Initial Capital:     $    100,000.00
+Final Capital:       $    142,350.00
+Total Return:        +42.35%
+Annualized Return:   +19.28%
+Max Drawdown:        $     12,450.00 (-8.74%)
+Sharpe Ratio:        1.45
+
+📈 TRADE STATISTICS
+--------------------------------------------------------------------------------
+Total Trades:        47
+Winning Trades:      18 (38.3%)
+Losing Trades:       29 (61.7%)
+Profit Factor:       2.15
+Average Win:         $    3,245.00
+Average Loss:        $      890.00
+Expectancy:          $      901.00
 ```
 
 ## ⚠️ Disclaimer
